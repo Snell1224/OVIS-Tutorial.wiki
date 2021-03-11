@@ -1,4 +1,3 @@
-Welcome to the OVIS-Tutorial wiki!
 # Sampler Configuration List
 ## [app_sampler](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_app_sampler.man)
 Below is the table for the app_sampler containing the option combination tests.
@@ -329,6 +328,7 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | action=init                    |             |           |                                |                  |                   |                  |                   |                   |   |
 | action=ls                      |             |           |                                |                  |                   |                  |                   |                   |   |
 | action=del metricname=<string> |             |           |                                |                  |                   |                  |                   |                   |   |
+
 | Options action=add; id=4 add "raw" id value | action=init | action=ls | action=del metricname=<string> |
 |---------------------------------------------|-------------|-----------|--------------------------------|
 | action=init                                 |             |           |                                |
@@ -353,18 +353,84 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 
 
 
-## [procdiskstats](
-## [procinterrupts](
-## [procnfs](
-## [procstat](
-## [sampler_atasmart](
-## [shm](
+## [procdiskstats](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_procdiskstats.man)
+| Options           | Fail | Pass | Xfail |
+|-------------------|------|------|-------|
+| devices=<devices> |      |      |       |
+| devices=default   |      |      |       |
+
+## [procinterrupts](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/procinterrupts/Plugin_procinterrupts.man)
+* There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
+## [procnfs](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_procnfs.man)
+* There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
+
+## [procstat](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/procstat/Plugin_procstat.man)
+| Options                 | Fail | Pass | Xfail |
+|-------------------------|------|------|-------|
+| maxcpu=<core count>     |      |      |       |
+| maxcpu=2                |      |      |       |
+| maxcpu=8                |      |      |       |
+| maxcpu=32               |      |      |       |
+| maxcpu(default/not set) |      |      |       |
+
+## [sampler_atasmart](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_sampler_atasmart.man)
+| Options         | Pass | Fail | Xfail |
+|-----------------|------|------|-------|
+| disks=/dev/sda  |      |      |       |
+| disks=/dev/sda1 |      |      |       |
+
+## [shm](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_shm_sampler.man)
+* GO BACK TO DO LATER
 ## [slurm_sampler](
-## [switchx](
-## [switchx_eth](
-## [sysclassib](
-## [syspapi](
-## [test_sampler](
-## [tx2mon](
-## [variable](
-## [vmstat](
+| Options                       | STREAM=NAME | MAX_JOBS=1:5:20 | MAX_TASKS=1:10:30 | Default (options not set) |
+|-------------------------------|-------------|-----------------|-------------------|---------------------------|
+| stream= STREAM                |             |                 |                   |                           |
+| job_count= MAX_JOBS           |             |                 |                   |                           |
+| task_count= MAX_TASKS         |             |                 |                   |                           |
+| stream, job_count             |             |                 |                   |                           |
+| stream, task_count            |             |                 |                   |                           |
+| job_count, task_count         |             |                 |                   |                           |
+| stream, job_count, task_count |             |                 |                   |                           |
+* Where, if it is a pass/fail/xfail the result would be: p:f:xf for each row in columns 2-4.
+
+## [switchx](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/switchx.c)
+* TODO no manpage
+## [switchx_eth](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/switchx_eth.c)
+* TODO no manpage
+## [sysclassib](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_sysclassib.man)
+| Options                               | Pass | Fail | Xfail |
+|---------------------------------------|------|------|-------|
+| metrics_type=0                        |      |      |       |
+| ports= CARD1.PORT1                    |      |      |       |
+| ports= CARD2.PORT2                    |      |      |       |
+| metrics_type=0; ports= CARD1.PORT1    |      |      |       |
+| metrics_type=0; ports= CARD2.PORT2    |      |      |       |
+| metrics_type=1; ports= CARD1.PORT1    |      |      |       |
+| metrics_type=1; ports= CARD2.PORT2    |      |      |       |
+| metrics_type(default); ports(default) |      |      |       |
+
+## [syspapi](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_syspapi_sampler.man)
+
+## test_sampler
+* NO MAN PAGE 
+## [tx2mon](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/tx2mon/Plugin_tx2mon.man)
+| Options                   | array=1 | auto-schema=1 | extra=1 | array=0 | auto=schema=0 | extra=0 |
+|---------------------------|---------|---------------|---------|---------|---------------|---------|
+| array                     |         | n/a           | n/a     |         | n/a           | n/a     |
+| auto-schema               | n/a     |               | n/a     | n/a     |               | n/a     |
+| extra                     | n/a     | n/a           |         | n/a     | n/a           |         |
+| array; auto-schema        |         |               | n/a     |         |               | n/a     |
+| array; extra              |         | n/a           |         |         | n/a           |         |
+| auto-schema; extra        | n/a     |               |         | n/a     |               |         |
+| array; auto-schema; extra |         |               |         |         |               |         |
+| default                   |         |               |         |         |               |         |
+
+## [variable](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/variable/Plugin_variable.man)
+| Options                                 | Pass | Fail | Xfail |
+|-----------------------------------------|------|------|-------|
+| instance=vm1_1/variable                 |      |      |       |
+| schema=string1                          |      |      |       |
+| instance=vm1_1/variable; schema=string1 |      |      |       |
+
+## [vmstat](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/vmstat/Plugin_vmstat.man)
+* There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
