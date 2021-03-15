@@ -1,22 +1,24 @@
 # Sampler Configuration List
 ## [app_sampler](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_app_sampler.man)
 Below is the table for the app_sampler containing the option combination tests.
+Note - For every table without a specified "Fail", "Pass", or "Xfail" column, please input a F/P/XF for each test result, respectively.
 
-(1) - The option is being used and set in the configuration file.\
-(0) - The option is not being used or set in the configuration file and the default values are used instead.
- 
-| Options                        | (1) stream=```<STREAM_NAME>``` | (1) metrics=```<METRICS>``` | (1) cfg_file=```<PATH>``` | (0) stream=```<STREAM_NAME>``` | (0) metrics=```<METRICS>``` | (0) cfg_file=```<PATH>``` |
-|:------------------------------:|:------------------------------:|:---------------------------:|:-------------------------:|:------------------------------:|:---------------------------:|:-------------------------:|
-| (1) stream=```<STREAM_NAME>``` |                                |                             |                           |                                |                             |                           |
-| (1) metrics=```<METRICS>```    |                                |                             |                           |                                |                             |                           |
-| (1) cfg_file=```<PATH>```      |                                |                             |                           |                                |                             |                           |
-| (0) stream=```<STREAM_NAME>``` |                                |                             |                           |                                |                             |                           |
-| (0) metrics=<METRICS>```    |                                |                             |                           |                                |                             |                           |
-| (0) cfg_file=```<PATH>```      |                                |                             |                           |                                |                             |                           |
+| Options                                                         | Pass | Fail | Xfail | Description Error |
+|-----------------------------------------------------------------|------|------|-------|-------------------|
+| stream=\<STREAM_NAME\>                                          |      |      |       |                   |
+| metrics=\<METRICS\>                                             |      |      |       |                   |
+| cfg_file=\<PATH\>                                               |      |      |       |                   |
+| stream=\<STREAM_NAME\>; metrics=\<METRICS\>                     |      |      |       |                   |
+| stream=\<STREAM_NAME\>; cfg_file=\<PATH\>                       |      |      |       |                   |
+| metrics=\<METRICS\>; cfg_file=\<PATH\>                          |      |      |       |                   |
+| stream=\<STREAM_NAME\>; metrics=\<METRICS\>; cfg_file=\<PATH\>  |      |      |       |                   |
+| Default values for all (not set)                                |      |      |       |                   |
+
 ## [clock](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_clock.man)
 * This samlper uses the sampler_base base class configuration attributes. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
 
 ## cray_power_sampler
+* TODO no manpage
 
 ## [cray_system_sampler](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_cray_system_sampler_variants.man)
 ### cray_gemini_r_sampler
@@ -77,17 +79,19 @@ Where ```<namespace>``` is the namespace options listed in the first column
 Where the different combinations of options (io, stat, statm, malloc, and fd) are listed in the first column for each row. Since they are all boolean values, the rest of the columns contains the options of 0 (f, F, n, N) and 1 (t, T, y, Y)
 ## appinfo 
 ## [aries_mmr](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/aries_mmr/Plugin_aries_mmr.man) 
-| Options              | True/Set | Default |   
-|:--------------------:|:--------:|:-------:|
-| aries_rtr_id=<rtrid> |          |         |   
+| Options                | Pass | Fail | Xfail | Description Error |
+|------------------------|------|------|-------|-------------------|
+| aries_rtr_id=\<rtrid\> |      |      |       |                   |
+| Default (not set)      |      |      |       |                   |   
 
-##array_example
+## array_example
 
-##filesingle
+## filesingle
 
-| Options ```[timing]```             | Default - don't include [timing] | timing=0 | timing=2 | timing=5 | timing=10 |
-|:----------------------------------:|:--------------------------------:|:--------:|:--------:|:--------:|:---------:|
-| conf=<metric_definitions> [timing] |                                  |          |          |          |           |
+| Options \[timing\]                 | timing=0 | timing=2 | timing=5 | timing=10 | Description Error |
+|------------------------------------|----------|----------|----------|-----------|-------------------|
+| conf=<metric_definitions> [timing] |          |          |          |           |                   |
+| Default ([timing] not set)         |          |          |          |           |                   |
 
 ## generic_sampler
 
@@ -152,61 +156,63 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 * There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
 
 ## [loadavg](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/loadavg/Plugin_loadavg.man)
-| Options metrics=```<mlist>```                                            | force_integer | Default (no force_integer) |
-|--------------------------------------------------------------------------|---------------|----------------------------|
-| load1min                                                                 |               |                            |
-| load5min                                                                 |               |                            |
-| load15min                                                                |               |                            |
-| runnable                                                                 |               |                            |
-| scheduling_entities                                                      |               |                            |
-| newest_pid                                                               |               |                            |
-| load1min, load5min                                                       |               |                            |
-| load1min, load15min                                                      |               |                            |
-| load1min, runnable                                                       |               |                            |
-| load1min, newest_pid                                                     |               |                            |
-| load1min, newest_pid                                                     |               |                            |
-| load5min, load15min                                                      |               |                            |
-| load5min, runnable                                                       |               |                            |
-| load5min, scheduling_entities                                            |               |                            |
-| load5min, newest_pid                                                     |               |                            |
-| load15min, runnable                                                      |               |                            |
-| load15min, scheduling_entities                                           |               |                            |
-| load15min, newest_pid                                                    |               |                            |
-| runnable, scheduling_entities                                            |               |                            |
-| runnable, newest_pid                                                     |               |                            |
-| scheduling_entities, newest_pid                                          |               |                            |
-| load1min, load5min, load15min                                            |               |                            |
-| load1min, load5min, runnable                                             |               |                            |
-| load1min, load5min, scheduling_entities                                  |               |                            |
-| load1min, load5min, newest_pid                                           |               |                            |
-| load5min, load15min, runnable                                            |               |                            |
-| load5min, load15min, scheduling_entities                                 |               |                            |
-| load5min, load15min, newest_pid                                          |               |                            |
-| load15min, runnable, scheduling_entities                                 |               |                            |
-| load15min, runnable, newest_pid                                          |               |                            |
-| runnable, scheduling_entities, newest_pid                                |               |                            |
-| load1min, load5min, load15min, runnable                                  |               |                            |
-| load1min, load5min, load15min, scheduling_entities                       |               |                            |
-| load1min, load5min, load15min, newest_pid                                |               |                            |
-| load5min, load15min, runnable, scheduling_entities                       |               |                            |
-| load5min, load15min, runnable, newest_pid                                |               |                            |
-| load15min, runnable, scheduling_entities, newest_pid                     |               |                            |
-| load1min, load5min, load15min, runnable, scheduling_entities             |               |                            |
-| load1min, load5min, load15min, runnable, newest_pid                      |               |                            |
-| load5min, load15min, runnable, scheduling_entities, newest_pid           |               |                            |
-| load1min, load5min, load15min, runnable, scheduling_entities, newest_pid |               |                            |
-| Default (all enabled)                                                    |               |                            |
+| Options metrics=```<mlist>```                                            | force_integer | Default (no force_integer) | Description Error  |
+|--------------------------------------------------------------------------|---------------|----------------------------|--------------------|
+| load1min                                                                 |               |                            |                    |
+| load5min                                                                 |               |                            |                    |
+| load15min                                                                |               |                            |                    |
+| runnable                                                                 |               |                            |                    |
+| scheduling_entities                                                      |               |                            |                    |
+| newest_pid                                                               |               |                            |                    |
+| load1min, load5min                                                       |               |                            |                    |
+| load1min, load15min                                                      |               |                            |                    |
+| load1min, runnable                                                       |               |                            |                    |
+| load1min, newest_pid                                                     |               |                            |                    |
+| load1min, newest_pid                                                     |               |                            |                    |
+| load5min, load15min                                                      |               |                            |                    |
+| load5min, runnable                                                       |               |                            |                    |
+| load5min, scheduling_entities                                            |               |                            |                    |
+| load5min, newest_pid                                                     |               |                            |                    |
+| load15min, runnable                                                      |               |                            |                    |
+| load15min, scheduling_entities                                           |               |                            |                    |
+| load15min, newest_pid                                                    |               |                            |                    |
+| runnable, scheduling_entities                                            |               |                            |                    |
+| runnable, newest_pid                                                     |               |                            |                    |
+| scheduling_entities, newest_pid                                          |               |                            |                    |
+| load1min, load5min, load15min                                            |               |                            |                    |
+| load1min, load5min, runnable                                             |               |                            |                    |
+| load1min, load5min, scheduling_entities                                  |               |                            |                    |
+| load1min, load5min, newest_pid                                           |               |                            |                    |
+| load5min, load15min, runnable                                            |               |                            |                    |
+| load5min, load15min, scheduling_entities                                 |               |                            |                    |
+| load5min, load15min, newest_pid                                          |               |                            |                    |
+| load15min, runnable, scheduling_entities                                 |               |                            |                    |
+| load15min, runnable, newest_pid                                          |               |                            |                    |
+| runnable, scheduling_entities, newest_pid                                |               |                            |                    |
+| load1min, load5min, load15min, runnable                                  |               |                            |                    |
+| load1min, load5min, load15min, scheduling_entities                       |               |                            |                    |
+| load1min, load5min, load15min, newest_pid                                |               |                            |                    |
+| load5min, load15min, runnable, scheduling_entities                       |               |                            |                    |
+| load5min, load15min, runnable, newest_pid                                |               |                            |                    |
+| load15min, runnable, scheduling_entities, newest_pid                     |               |                            |                    |
+| load1min, load5min, load15min, runnable, scheduling_entities             |               |                            |                    |
+| load1min, load5min, load15min, runnable, newest_pid                      |               |                            |                    |
+| load5min, load15min, runnable, scheduling_entities, newest_pid           |               |                            |                    |
+| load1min, load5min, load15min, runnable, scheduling_entities, newest_pid |               |                            |                    |
+| Default (all enabled)                                                    |               |                            |                    |
+
 
 ## [lustre2_client](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_lustre2_client.man)
-| Options                        | oscpath=``<oscpath>``` | mdc_path=```<mdcpath>``` | llite_path=```<llitepath>``` | Default (paths not defined) |
-|--------------------------------|------------------------|--------------------------|------------------------------|-----------------------------|
-| osc_path =<oscpath>            |                        |                          |                              |                             |
-| mdc_path =<mdcpath>            |                        |                          |                              |                             |
-| llite_path =<llitepath>        |                        |                          |                              |                             |
-| osc_path; mdc_path             |                        |                          |                              |                             |
-| osc_path; llite_path           |                        |                          |                              |                             |
-| mdc_path; llite_path           |                        |                          |                              |                             |
-| osc_path; mdc_path; llite_path |                        |                          |                              |                             |
+| Options                                                                 | Pass | Fail | Xfail | Error Description |
+|-------------------------------------------------------------------------|------|------|-------|-------------------|
+| osc_path =\<oscpath\>                                                   |      |      |       |                   |
+| mdc_path =\<mdcpath\>                                                   |      |      |       |                   |
+| llite_path =\<llitepath\>                                               |      |      |       |                   |
+| osc_path =\<oscpath\>; mdc_path=\<mdcpath\>                             |      |      |       |                   |
+| osc_path =\<oscpath\>; llite_path =\<llitepath\>                        |      |      |       |                   |
+| mdc_path =\<mdcpath\>; llite_path =\<llitepath\>                        |      |      |       |                   |
+| osc_path =\<oscpath\>; mdc_path=\<mdcpath\>; llite_path =\<llitepath\>  |      |      |       |                   |
+| Default (no path is set in config file)                                 |      |      |       |                   |
 
 ## [llnl-lustre-*]
 * Unknown - TODO
@@ -234,25 +240,26 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 * Where the first row from columns 1-10 are the ```<metricname>``` options and ```<maxcore>``` needs to be >= the actual number of cores.
 
 ## [opa2](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_opa2.man)
-| Options                            | Enabled | Default (not used in config file) |
-|------------------------------------|---------|-----------------------------------|
-| ports=<portlist>                   |         |                                   |
-| ports=<portlist> (2x port numbers) |         |                                   |
-| ports=<portlist> (3x port numbers) |         |                                   |
+| Options                            | Pass | Fail | Xfail | Description Error |
+|------------------------------------|------|------|-------|-------------------|
+| ports=<portlist>                   |      |      |       |                   |
+| ports=<portlist> (2x port numbers) |      |      |       |                   |
+| ports=<portlist> (3x port numbers) |      |      |       |                   |
+| Default (not set in config file)   |      |      |       |                   |
 
 * Where ```<portlist>``` is a comma separated list of ca_name.portnum. Default is '*'.
 
 ## [papi_sampler](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_papi_sampler.man)
-| Options                              | Pass | Fail | Xfail |
-|--------------------------------------|------|------|-------|
-| stream=STREAM                        |      |      |       |
-| stream(default) ; job_expiry=30sec   |      |      |       |
-| stream(default); job_expiry=90sec    |      |      |       |
-| stream(default); job_expiry=120sec   |      |      |       |
-| stream=STREAM; job_expiry=30sec      |      |      |       |
-| stream=STREAM; job_expiry=90sec      |      |      |       |
-| stream=STREAM; job_expiry=120sec     |      |      |       |
-| stream(default); job_expiry(default) |      |      |       |
+| Options                              | Pass | Fail | Xfail | Description Error |
+|--------------------------------------|------|------|-------|-------------------|
+| stream=STREAM                        |      |      |       |                   |
+| stream(default) ; job_expiry=30sec   |      |      |       |                   |
+| stream(default); job_expiry=90sec    |      |      |       |                   |
+| stream(default); job_expiry=120sec   |      |      |       |                   |
+| stream=STREAM; job_expiry=30sec      |      |      |       |                   |
+| stream=STREAM; job_expiry=90sec      |      |      |       |                   |
+| stream=STREAM; job_expiry=120sec     |      |      |       |                   |
+| stream(default); job_expiry(default) |      |      |       |                   |
 
 ## [perfevent](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_perfevent.man)
 | Options action=add; id=0       | type=0                     | type=1 | type=2 | type=3 | type=4 | type=5 | type=6 | type=7 | type=8 | type=9 | action=init | action=ls | action=del metricname=<string> |
@@ -288,46 +295,46 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | pid=-1 and cpu>=0              |             |           |                                |
 | pid=-1 and cpu=-1              |             |           |                                |
 
-| Options action=add; id=3       | action=init | action=ls | action=del metricname=<string> | pid=0 and cpu=-1 | pid=0 and cpu>= 0 | pid>0 and cpu>=0 | pid=-1 and cpu>=0 | pid=-1 and cpu=-1 |   |
-|--------------------------------|-------------|-----------|--------------------------------|------------------|-------------------|------------------|-------------------|-------------------|---|
-| (0) | (0 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (1) | (0 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (2) | (0 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (3) | (0 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (4) | (0 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (5) | (0 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (6) | (0 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (0) | (1<< 8) | (0  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (0) | (2 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (0) | (1<< 8) | (1  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (0) | (2 << 8) | (1  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (1) | (1<< 8) | (0  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (1) | (2 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (1) | (1<< 8) | (1  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (1) | (2 << 8) | (1  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (2) | (1<< 8) | (0  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (2) | (2 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (2) | (1<< 8) | (1  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (2) | (2 << 8) | (1  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (3) | (1<< 8) | (0  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (3) | (2 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (3) | (1<< 8) | (1  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (3) | (2 << 8) | (1  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (4) | (1<< 8) | (0  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (4) | (2 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (4) | (1<< 8) | (1  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (4) | (2 << 8) | (1  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (5) | (1<< 8) | (0  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (5) | (2 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (5) | (1<< 8) | (1  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (5) | (2 << 8) | (1  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (6) | (1<< 8) | (0  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (6) | (2 << 8) | (0  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| (6) | (1<< 8) | (1  << 16)     |             |           |                                |                  |                   |                  |                   |                   |   |
-| (6) | (2 << 8) | (1  << 16)    |             |           |                                |                  |                   |                  |                   |                   |   |
-| action=init                    |             |           |                                |                  |                   |                  |                   |                   |   |
-| action=ls                      |             |           |                                |                  |                   |                  |                   |                   |   |
-| action=del metricname=<string> |             |           |                                |                  |                   |                  |                   |                   |   |
+| Options action=add; id=3       | action=init | action=ls | action=del metricname=<string> | pid=0 and cpu=-1 | pid=0 and cpu>= 0 | pid>0 and cpu>=0 | pid=-1 and cpu>=0 | pid=-1 and cpu=-1 | Description Error |
+|--------------------------------|-------------|-----------|--------------------------------|------------------|-------------------|------------------|-------------------|-------------------|-------------------|
+| (0)\|(0<<8)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (1)\|(0<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (2)\|(0<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (3)\|(0<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (4)\|(0<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (5)\|(0<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (6)\|(0<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (0)\|(1<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (0)\|(2<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (0)\|(1<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (0)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (1)\|(1<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (1)\|(2<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (1)\|(1<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (1)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (2)\|(1<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (2)\|(2<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (2)\|(1<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (2)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (3)\|(1<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (3)\|(2<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (3)\|(1<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (3)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (4)\|(1<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (4)\|(2<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (4)\|(1<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (4)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (5)\|(1<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (5)\|(2<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (5)\|(1<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (5)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (6)\|(1<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (6)\|(2<<1)\|(0<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (6)\|(1<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| (6)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
+| action=init                    |             |           |                                |                  |                   |                  |                   |                   |                   |
+| action=ls                      |             |           |                                |                  |                   |                  |                   |                   |                   |
+| action=del metricname=<string> |             |           |                                |                  |                   |                  |                   |                   |                   |
 
 | Options action=add; id=4 add "raw" id value | action=init | action=ls | action=del metricname=<string> |
 |---------------------------------------------|-------------|-----------|--------------------------------|
@@ -354,10 +361,11 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 
 
 ## [procdiskstats](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_procdiskstats.man)
-| Options           | Fail | Pass | Xfail |
-|-------------------|------|------|-------|
-| devices=<devices> |      |      |       |
-| devices=default   |      |      |       |
+| Options             | Fail | Pass | Xfail | Description Error |
+|---------------------|------|------|-------|-------------------|
+| devices=\<devices\> |      |      |       |                   |
+| devices=default     |      |      |       |                   |
+
 
 ## [procinterrupts](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/procinterrupts/Plugin_procinterrupts.man)
 * There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
@@ -365,72 +373,77 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 * There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
 
 ## [procstat](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/procstat/Plugin_procstat.man)
-| Options                 | Fail | Pass | Xfail |
-|-------------------------|------|------|-------|
-| maxcpu=<core count>     |      |      |       |
-| maxcpu=2                |      |      |       |
-| maxcpu=8                |      |      |       |
-| maxcpu=32               |      |      |       |
-| maxcpu(default/not set) |      |      |       |
+| Options                 | Fail | Pass | Xfail | Description Error |
+|-------------------------|------|------|-------|-------------------|
+| maxcpu=<core count>     |      |      |       |                   |
+| maxcpu=2                |      |      |       |                   |
+| maxcpu=8                |      |      |       |                   |
+| maxcpu=32               |      |      |       |                   |
+| maxcpu(default/not set) |      |      |       |                   |
+
 
 ## [sampler_atasmart](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_sampler_atasmart.man)
-| Options         | Pass | Fail | Xfail |
-|-----------------|------|------|-------|
-| disks=/dev/sda  |      |      |       |
-| disks=/dev/sda1 |      |      |       |
+| Options         | Pass | Fail | Xfail | Description Error |
+|-----------------|------|------|-------|-------------------|
+| disks=/dev/sda  |      |      |       |                   |
+| disks=/dev/sda1 |      |      |       |                   |
+
 
 ## [shm](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_shm_sampler.man)
 * GO BACK TO DO LATER
 ## [slurm_sampler](
-| Options                       | STREAM=NAME | MAX_JOBS=1:5:20 | MAX_TASKS=1:10:30 | Default (options not set) |
-|-------------------------------|-------------|-----------------|-------------------|---------------------------|
-| stream= STREAM                |             |                 |                   |                           |
-| job_count= MAX_JOBS           |             |                 |                   |                           |
-| task_count= MAX_TASKS         |             |                 |                   |                           |
-| stream, job_count             |             |                 |                   |                           |
-| stream, task_count            |             |                 |                   |                           |
-| job_count, task_count         |             |                 |                   |                           |
-| stream, job_count, task_count |             |                 |                   |                           |
-* Where, if it is a pass/fail/xfail the result would be: p:f:xf for each row in columns 2-4.
+| Options                       | STREAM=NAME | MAX_JOBS=1:5:20 | MAX_TASKS=1:10:30 | Description Error |
+|-------------------------------|-------------|-----------------|-------------------|-------------------|
+| stream= STREAM                |             |                 |                   |                   |
+| job_count= MAX_JOBS           |             |                 |                   |                   |
+| task_count= MAX_TASKS         |             |                 |                   |                   |
+| stream, job_count             |             |                 |                   |                   |
+| stream, task_count            |             |                 |                   |                   |
+| job_count, task_count         |             |                 |                   |                   |
+| stream, job_count, task_count |             |                 |                   |                   |
+| Default (no option is set)    |             |                 |                   |                   |
+
+* Where, if it is a pass/fail/xfail the result would be: P:F:XF for each row in columns 2-4.
 
 ## [switchx](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/switchx.c)
 * TODO no manpage
 ## [switchx_eth](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/switchx_eth.c)
 * TODO no manpage
 ## [sysclassib](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_sysclassib.man)
-| Options                               | Pass | Fail | Xfail |
-|---------------------------------------|------|------|-------|
-| metrics_type=0                        |      |      |       |
-| ports= CARD1.PORT1                    |      |      |       |
-| ports= CARD2.PORT2                    |      |      |       |
-| metrics_type=0; ports= CARD1.PORT1    |      |      |       |
-| metrics_type=0; ports= CARD2.PORT2    |      |      |       |
-| metrics_type=1; ports= CARD1.PORT1    |      |      |       |
-| metrics_type=1; ports= CARD2.PORT2    |      |      |       |
-| metrics_type(default); ports(default) |      |      |       |
+| Options                               | Pass | Fail | Xfail | Error Description |
+|---------------------------------------|------|------|-------|-------------------|
+| metrics_type=0                        |      |      |       |                   |
+| ports= CARD1.PORT1                    |      |      |       |                   |
+| ports= CARD2.PORT2                    |      |      |       |                   |
+| metrics_type=0; ports= CARD1.PORT1    |      |      |       |                   |
+| metrics_type=0; ports= CARD2.PORT2    |      |      |       |                   |
+| metrics_type=1; ports= CARD1.PORT1    |      |      |       |                   |
+| metrics_type=1; ports= CARD2.PORT2    |      |      |       |                   |
+| metrics_type(default); ports(default) |      |      |       |                   |
+
 
 ## [syspapi](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_syspapi_sampler.man)
 
-## test_sampler
-* NO MAN PAGE 
+# TODO 
 ## [tx2mon](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/tx2mon/Plugin_tx2mon.man)
-| Options                   | array=1 | auto-schema=1 | extra=1 | array=0 | auto=schema=0 | extra=0 |
-|---------------------------|---------|---------------|---------|---------|---------------|---------|
-| array                     |         | n/a           | n/a     |         | n/a           | n/a     |
-| auto-schema               | n/a     |               | n/a     | n/a     |               | n/a     |
-| extra                     | n/a     | n/a           |         | n/a     | n/a           |         |
-| array; auto-schema        |         |               | n/a     |         |               | n/a     |
-| array; extra              |         | n/a           |         |         | n/a           |         |
-| auto-schema; extra        | n/a     |               |         | n/a     |               |         |
-| array; auto-schema; extra |         |               |         |         |               |         |
-| default                   |         |               |         |         |               |         |
+| Options                   | array=1 | auto-schema=1 | extra=1 | array=0 | auto=schema=0 | extra=0 | Description Error |
+|---------------------------|---------|---------------|---------|---------|---------------|---------|-------------------|
+| array                     |         | n/a           | n/a     |         | n/a           | n/a     |                   |
+| auto-schema               | n/a     |               | n/a     | n/a     |               | n/a     |                   |
+| extra                     | n/a     | n/a           |         | n/a     | n/a           |         |                   |
+| array; auto-schema        |         |               | n/a     |         |               | n/a     |                   |
+| array; extra              |         | n/a           |         |         | n/a           |         |                   |
+| auto-schema; extra        | n/a     |               |         | n/a     |               |         |                   |
+| array; auto-schema; extra |         |               |         |         |               |         |                   |
+| default                   |         |               |         |         |               |         |                   |
 
 ## [variable](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/variable/Plugin_variable.man)
-| Options                                 | Pass | Fail | Xfail |
-|-----------------------------------------|------|------|-------|
-| instance=vm1_1/variable                 |      |      |       |
-| schema=string1                          |      |      |       |
-| instance=vm1_1/variable; schema=string1 |      |      |       |
+| Options                                 | Pass | Fail | Xfail | Description Error |
+|-----------------------------------------|------|------|-------|-------------------|
+| instance=vm1_1/variable                 |      |      |       |                   |
+| schema=string1                          |      |      |       |                   |
+| instance=vm1_1/variable; schema=string1 |      |      |       |                   |
 
 ## [vmstat](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/vmstat/Plugin_vmstat.man)
 * There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
+
