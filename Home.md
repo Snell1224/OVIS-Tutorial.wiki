@@ -13,6 +13,15 @@ Note - For every table without a specified "Fail", "Pass", or "Xfail" column, pl
 | metrics=\<METRICS\>; cfg_file=\<PATH\>                          |      |      |       |                   |
 | stream=\<STREAM_NAME\>; metrics=\<METRICS\>; cfg_file=\<PATH\>  |      |      |       |                   |
 | Default values for all (not set)                                |      |      |       |                   |
+## appinfo 
+
+## [aries_mmr](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/aries_mmr/Plugin_aries_mmr.man) 
+| Options                | Pass | Fail | Xfail | Description Error |
+|------------------------|------|------|-------|-------------------|
+| aries_rtr_id=\<rtrid\> |      |      |       |                   |
+| Default (not set)      |      |      |       |                   |  
+
+## array_example
 
 ## [clock](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_clock.man)
 * This samlper uses the sampler_base base class configuration attributes. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
@@ -77,14 +86,7 @@ Where ```<namespace>``` is the namespace options listed in the first column
 | io; stat; statm; mmalloc; fd |      |        |         |           |      |      |        |         |           |      |
 
 Where the different combinations of options (io, stat, statm, malloc, and fd) are listed in the first column for each row. Since they are all boolean values, the rest of the columns contains the options of 0 (f, F, n, N) and 1 (t, T, y, Y)
-## appinfo 
-## [aries_mmr](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/aries_mmr/Plugin_aries_mmr.man) 
-| Options                | Pass | Fail | Xfail | Description Error |
-|------------------------|------|------|-------|-------------------|
-| aries_rtr_id=\<rtrid\> |      |      |       |                   |
-| Default (not set)      |      |      |       |                   |   
-
-## array_example
+ 
 
 ## filesingle
 
@@ -94,6 +96,14 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | Default ([timing] not set)         |          |          |          |           |                   |
 
 ## generic_sampler
+| Options                                 | Pass | Fail | Xfail | Description Error |
+|-----------------------------------------|------|------|-------|-------------------|
+| path=\<path\>                           |      |      |       |                   |
+| mx=M1:T1                                |      |      |       |                   |
+| mx=M1:T1, M2:T2                         |      |      |       |                   |
+| path; mx=M1:T1                          |      |      |       |                   |
+| path; mx=M2:T2                          |      |      |       |                   |
+| Default (no options set in config file) |      |      |       |                   |
 
 ## [grp_test (i.e. setgroup)](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/ldmsd_setgroup.man)
 | setgroup_add                          | setgroup_mod=```<interval, offset>``` | setgroup_rm | set_group_ins | producer=```<PRODUCER>``` | interval=10000000 | interval=15000000 | interval=20000000 usec | Default |
@@ -109,10 +119,13 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | setgroup_rm                           |                                       |             |               |                           |                   |                   |                        |         |
 | set_group_ins                         |                                       |             |               |                           |                   |                   |                        |         |
 
+Where each option ending in \";\" is set.
+
 ## [hello_sampler](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/hello_stream/Plugin_hello_sampler.man)
 * There are no options for this sampler other than the base class configuration attributes. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
 
-## [ibm_occ](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/ibm_occ/Makefile.am)
+## [ibm_occ](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/ibm_occ/ibm_occ.c)
+* TODO no manpage
 
 ## [ibnet](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/ibnet/Plugin_ibnet.man)
 | Options                                         | port-number=```<num>``` | millis=```<millisecond timeout>``` | timing=```<bool>``` | node-name-map=```<nmap>``` | metric-conf=port_query_time | metric-conf=port_query_offset | metric-conf=ib_query_time | metric-conf=port_data_process_time | Default |
@@ -139,6 +152,7 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | millis; timing; metric-conf                     |                         |                                    |                     |                            |                             |                               |                           |                                    |         |
 | timing; node-name-map; metric-conf              |                         |                                    |                     |                            |                             |                               |                           |                                    |         |
 | port-number; timing; node-name-map; metric-conf |                         |                                    |                     |                            |                             |                               |                           |                                    |         |
+Where each option ending in \";\" is set in the configuration file.
 
 ## [kgnilnd](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/kgnilnd/Plugin_kgnilnd.man)
 * There are no options specific to this sampler plugin. This plugin uses the sampler_base base class.  Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
@@ -201,6 +215,7 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | load1min, load5min, load15min, runnable, scheduling_entities, newest_pid |               |                            |                    |
 | Default (all enabled)                                                    |               |                            |                    |
 
+Where each combination in the "Option" column is a list set to ```<mlist>```. Please see select the link associated with the sampler name for more information.
 
 ## [lustre2_client](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_lustre2_client.man)
 | Options                                                                 | Pass | Fail | Xfail | Error Description |
@@ -215,7 +230,7 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | Default (no path is set in config file)                                 |      |      |       |                   |
 
 ## [llnl-lustre-*]
-* Unknown - TODO
+* TODO
 
 ## [meminfo] (https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/meminfo/Plugin_meminfo.man)
 * There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
@@ -237,7 +252,7 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | reassign; rewrite                                                      |                 |            |             |             |         |         |        |               |         |        |          |         |
 | ls                                                                     |                 |            |             |             |         |         |        |               |         |        |          |         |
 
-* Where the first row from columns 1-10 are the ```<metricname>``` options and ```<maxcore>``` needs to be >= the actual number of cores.
+* Where the first row from columns 1-10 are the ```<metricname>``` options and ```<maxcore>``` needs to be >= the actual number of cores. Please see select the link associated with the sampler name for more information.
 
 ## [opa2](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_opa2.man)
 | Options                            | Pass | Fail | Xfail | Description Error |
@@ -262,6 +277,9 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | stream(default); job_expiry(default) |      |      |       |                   |
 
 ## [perfevent](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_perfevent.man)
+Below are 6 tables each with their own option combinations depending on the ```id=<int>``` configuration.
+To better understand these option tables, it is highly encouraged to read through the [sampler manpage](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_perfevent.man)
+
 | Options action=add; id=0       | type=0                     | type=1 | type=2 | type=3 | type=4 | type=5 | type=6 | type=7 | type=8 | type=9 | action=init | action=ls | action=del metricname=<string> |
 |--------------------------------|----------------------------|--------|--------|--------|--------|--------|--------|--------|--------|--------|-------------|-----------|--------------------------------|
 | action=init                    |                            |        |        |        |        |        |        |        |        |        |             |           |                                |
@@ -334,7 +352,7 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 | (6)\|(2<<1)\|(1<<16)           |             |           |                                |                  |                   |                  |                   |                   |                   |
 | action=init                    |             |           |                                |                  |                   |                  |                   |                   |                   |
 | action=ls                      |             |           |                                |                  |                   |                  |                   |                   |                   |
-| action=del metricname=<string> |             |           |                                |                  |                   |                  |                   |                   |                   |
+| action=del metricname=\<string\>|             |           |                                |                  |                   |                  |                   |                   |                   |
 
 | Options action=add; id=4 add "raw" id value | action=init | action=ls | action=del metricname=<string> |
 |---------------------------------------------|-------------|-----------|--------------------------------|
@@ -390,8 +408,37 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 
 
 ## [shm](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_shm_sampler.man)
-* GO BACK TO DO LATER
-## [slurm_sampler](
+
+| Options                                                               | Fail | Pass | Xfail | Description Error |
+|-----------------------------------------------------------------------|------|------|-------|-------------------|
+| shm_index=\<name\>                                                    |      |      |       |                   |
+| shm_boxmax=\<int\>                                                    |      |      |       |                   |
+| shm_array_max=\<int\>                                                 |      |      |       |                   |
+| shm_metric_max=\<int\>                                                |      |      |       |                   |
+| shm_set_timeout=\<int\>                                               |      |      |       |                   |
+| shm_index; shm_boxmax                                                 |      |      |       |                   |
+| shm_index; shm_array_max                                              |      |      |       |                   |
+| shm_index; shm_metric_max                                             |      |      |       |                   |
+| shm_index; shm_set_timeout                                            |      |      |       |                   |
+| shm_bowmax; shm_array_max                                             |      |      |       |                   |
+| shm_bowmax; shm_metric_max                                            |      |      |       |                   |
+| shm_bowmax; shm_set_timeout                                           |      |      |       |                   |
+| shm_array_max; shm_metric_max                                         |      |      |       |                   |
+| shm_array_max; shm_set_timeout                                        |      |      |       |                   |
+| shm_metric_max; shm_set_timeout                                       |      |      |       |                   |
+| shm_index; shm_boxmax; shm_array_max                                  |      |      |       |                   |
+| shm_index; shm_boxmax; shm_metric_max                                 |      |      |       |                   |
+| shm_index; shm_boxmax; shm_set_timeout                                |      |      |       |                   |
+| shm_bowmax; shm_array_max; shm_metric_max                             |      |      |       |                   |
+| shm_bowmax; shm_array_max; shm_set_timeout                            |      |      |       |                   |
+| shm_array_max; shm_metric_max; shm_set_timeout                        |      |      |       |                   |
+| shm_index; shm_boxmax; shm_array_max; shm_metric_max                  |      |      |       |                   |
+| shm_index; shm_boxmax; shm_array_max; shm_set_timeout                 |      |      |       |                   |
+| shm_bowmax; shm_array_max; shm_metric_max; shm_set_timeout            |      |      |       |                   |
+| shm_index; shm_boxmax; shm_array_max; shm_metric_max; shm_set_timeout |      |      |       |                   |
+
+## [slurm_sampler](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/Plugin_slurm_sampler.man)
+
 | Options                       | STREAM=NAME | MAX_JOBS=1:5:20 | MAX_TASKS=1:10:30 | Description Error |
 |-------------------------------|-------------|-----------------|-------------------|-------------------|
 | stream= STREAM                |             |                 |                   |                   |
@@ -446,4 +493,127 @@ Where the different combinations of options (io, stat, statm, malloc, and fd) ar
 
 ## [vmstat](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/src/sampler/vmstat/Plugin_vmstat.man)
 * There are no options specific to this sampler plugin. This plugin uses the sampler_base base class. Please see the table for ldms_sampler_base and ldms_sampler_base.man for information about the base class configuration attributes.
+
+
+## [ldms_sampler_base](https://github.com/ovis-hpc/ovis/blob/OVIS-4/ldms/man/ldms_sampler_base.man)
+<details>
+  <summary>ldms_sampler_base</summary>
+
+Use the following two tables (Sampler and ldms_sampler_base Options) to generate the correct test case option combinations for each sampler and check if they Fail/Pass/Xfail.
+| Sampler             | Pass             | Fail | Xfail | Description Error |
+|---------------------|------------------|------|-------|-------------------|
+| app_sampler         |                  |      |       |                   |
+| appinfo             |                  |      |       |                   |
+| aries_mmr           |                  |      |       |                   |
+| array_example       |                  |      |       |                   |
+| clock               |                  |      |       |                   |
+| cray_power_sampler  |                  |      |       |                   |
+| cray_system_sampler |                  |      |       |                   |
+| dstat               |                  |      |       |                   |
+| filesingle          |                  |      |       |                   |
+| generic_sampler     |                  |      |       |                   |
+| grp_test            |                  |      |       |                   |
+| hello_sampler       |                  |      |       |                   |
+| ibm_occ             |                  |      |       |                   |
+| ibnet               |                  |      |       |                   |
+| job_info            |                  |      |       |                   |
+| kgnilnd             |                  |      |       |                   |
+| jobid               |                  |      |       |                   |
+| edac                |                  |      |       |                   |
+| lnet_stats          |                  |      |       |                   |
+| loadavg             |                  |      |       |                   |
+| lustre2_client      |                  |      |       |                   |
+| llnl-lustre-*       |                  |      |       |                   |
+| meminfo             |                  |      |       |                   |
+| msr_interlagos      |                  |      |       |                   |
+| opa2                |                  |      |       |                   |
+| papi_sampler        |                  |      |       |                   |
+| perfevent           |                  |      |       |                   |
+| procdiskstats       |                  |      |       |                   |
+| procinterrupts      |                  |      |       |                   |
+| procnetdev          |                  |      |       |                   |
+| procnfs             |                  |      |       |                   |
+| procstat            |                  |      |       |                   |
+| sampler_atasmart    |                  |      |       |                   |
+| shm                 |                  |      |       |                   |
+| slurm_sampler       |                  |      |       |                   |
+| switchx             |                  |      |       |                   |
+| switchx_eth         |                  |      |       |                   |
+| synthetic           |                  |      |       |                   |
+| sysclassib          |                  |      |       |                   |
+| syspapi             |                  |      |       |                   |
+| test_sampler        |                  |      |       |                   |
+| tx2mon              |                  |      |       |                   |
+| variable            |                  |      |       |                   |
+| vmstat              |                  |      |       |                   |
+| **sampler**         | job_end=\<name\> |      |       |                   |
+
+Use the following table as a guide to create the correct test cases and identify any test failures. 
+
+| ldms_sampler_base Options                                         | Pass | Fail | Xfail | Description Error |
+|-------------------------------------------------------------------|------|------|-------|-------------------|
+| schema=\<schema\>                                                 |      |      |       |                   |
+| component_id=\<compid\>                                           |      |      |       |                   |
+| job_set=\<name\>                                                  |      |      |       |                   |
+| job_id=\<name\>                                                   |      |      |       |                   |
+| app_id=\<name\>                                                   |      |      |       |                   |
+| job_start=\<name\>                                                |      |      |       |                   |
+| job_end=\<name\>                                                  |      |      |       |                   |
+| schema; component_id                                              |      |      |       |                   |
+| schema; job_set                                                   |      |      |       |                   |
+| schema; job_id                                                    |      |      |       |                   |
+| schema; app_id                                                    |      |      |       |                   |
+| schema; job_start                                                 |      |      |       |                   |
+| schema; job_end                                                   |      |      |       |                   |
+| component_id; job_set                                             |      |      |       |                   |
+| component_id; job_id                                              |      |      |       |                   |
+| component_id; app_id                                              |      |      |       |                   |
+| component_id; job_start                                           |      |      |       |                   |
+| component_id; job_end                                             |      |      |       |                   |
+| job_set; job_id                                                   |      |      |       |                   |
+| job_set; app_id                                                   |      |      |       |                   |
+| job_set; job_start                                                |      |      |       |                   |
+| job_set; job_end                                                  |      |      |       |                   |
+| job_id; app_id                                                    |      |      |       |                   |
+| job_id; job_start                                                 |      |      |       |                   |
+| job_id; job_end                                                   |      |      |       |                   |
+| app_id; job_start                                                 |      |      |       |                   |
+| app_id; job_end                                                   |      |      |       |                   |
+| job_start; job_end                                                |      |      |       |                   |
+| schema; component_id; job_set                                     |      |      |       |                   |
+| schema; component_id; job_id                                      |      |      |       |                   |
+| schema; component_id; app_id                                      |      |      |       |                   |
+| schema; component_id; job_start                                   |      |      |       |                   |
+| schema; component_id; job_end                                     |      |      |       |                   |
+| component_id; job_set; job_id                                     |      |      |       |                   |
+| component_id; job_set; app_id                                     |      |      |       |                   |
+| component_id; job_set; job_start                                  |      |      |       |                   |
+| component_id; job_set; job_end                                    |      |      |       |                   |
+| job_set; job_id; app_id                                           |      |      |       |                   |
+| job_set; job_id; job_start                                        |      |      |       |                   |
+| job_set; job_id; job_end                                          |      |      |       |                   |
+| job_id; app_id; job_start                                         |      |      |       |                   |
+| job_id; app_id; job_end                                           |      |      |       |                   |
+| app_id; job_start; job_end                                        |      |      |       |                   |
+| schema; component_id; job_set; job_id                             |      |      |       |                   |
+| schema; component_id; job_set; app_id                             |      |      |       |                   |
+| schema; component_id; job_set; job_start                          |      |      |       |                   |
+| schema; component_id; job_set; job_end                            |      |      |       |                   |
+| component_id; job_set; job_id; app_id                             |      |      |       |                   |
+| component_id; job_set; job_id; job_start                          |      |      |       |                   |
+| component_id; job_set; job_id; job_end                            |      |      |       |                   |
+| job_set; job_id; app_id; job_start                                |      |      |       |                   |
+| job_set; job_id; app_id; job_end                                  |      |      |       |                   |
+| job_id; app_id; job_start; job_end                                |      |      |       |                   |
+| schema; component_id; job_set; job_id; app_id                     |      |      |       |                   |
+| schema; component_id; job_set; job_id; job_start                  |      |      |       |                   |
+| schema; component_id; job_set; job_id; job_end                    |      |      |       |                   |
+| component_id; job_set; job_id; app_id; job_start                  |      |      |       |                   |
+| component_id; job_set; job_id; app_id; job_end                    |      |      |       |                   |
+| job_set; job_id; app_id; job_start; job_end                       |      |      |       |                   |
+| schema; component_id; job_set; job_id; app_id; job_start          |      |      |       |                   |
+| schema; component_id; job_set; job_id; app_id; job_end            |      |      |       |                   |
+| component_id; job_set; job_id; app_id; job_start; job_end         |      |      |       |                   |
+| schema; component_id; job_set; job_id; app_id; job_start; job_end |      |      |       |                   |
+</details>
 
